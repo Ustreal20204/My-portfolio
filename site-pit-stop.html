@@ -1,0 +1,924 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Пит-Стоп Шиномонтаж</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* ===== CORE: premium dark system (shared by all 5 sites) ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+:root{color-scheme:dark;--bg:#0b0708;--bg2:#120a0c;--bg3:#190d10;--fg:#f1e7de;--mut:#a89a92;--dim:#6f625d;--acc:#b8282d;--acc2:#e0504f;--line:rgba(241,231,222,.12);--line2:rgba(241,231,222,.2);--glow:rgba(184,40,45,.35);--ok:#5bd38a;
+--fd:"Cormorant Garamond","Cormorant","Times New Roman",Georgia,serif;--fb:"Manrope","Segoe UI",system-ui,-apple-system,Arial,sans-serif;--ease:cubic-bezier(.2,.7,.1,1);--hdr:68px}
+body{background:var(--bg);color:var(--fg);font-family:var(--fb);font-size:16px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+img,canvas,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+::selection{background:var(--acc);color:#fff}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+section{position:relative;padding:clamp(70px,10vw,130px) 0;scroll-margin-top:var(--hdr)}
+.num{font-family:var(--fd);font-variant-numeric:oldstyle-nums;font-feature-settings:"onum"}
+/* header */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;height:var(--hdr);background:rgba(8,5,6,.72);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--line)}
+.hdr .wrap{height:100%;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--fd);font-size:26px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.brand i{display:block;width:10px;height:28px;border-radius:2px;background:repeating-linear-gradient(135deg,var(--acc) 0 4px,#efe6dc 4px 8px,#333 8px 12px)}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--mut)}
+.nav a{position:relative;padding:6px 0;transition:color .3s}
+.nav a:hover,.nav a.on{color:var(--fg)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--acc2);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
+.hdr .btn{margin-left:0;padding:12px 18px}
+.burger{display:none;width:44px;height:44px;margin-left:auto;border:1px solid var(--line2);position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:1px;background:var(--fg);transition:.35s var(--ease)}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:26px}
+.burger[aria-expanded=true] span:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){top:21px;transform:rotate(-45deg)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px var(--glow)}
+.drawer{position:fixed;inset:calc(var(--hdr) + env(safe-area-inset-top,0px)) 0 0 0;z-index:49;background:rgba(8,5,6,.97);padding:30px max(22px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:4px;opacity:0;visibility:hidden;transform:translateY(-12px);transition:.4s var(--ease)}
+.drawer.open{opacity:1;visibility:visible;transform:none}
+.drawer a{font-family:var(--fd);font-size:36px;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.nav{display:none}.hdr .btn{margin-left:auto}.burger{display:block;margin-left:0}}
+@media(max-width:420px){.hdr .btn{padding:11px 12px;font-size:10px;letter-spacing:.14em}.brand{font-size:23px}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 28px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--acc);background:var(--acc);color:#fff;position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .4s,background .3s,border-color .3s;isolation:isolate;text-align:center}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn:hover::before{transform:translateX(120%)}
+.btn:hover{box-shadow:0 10px 40px -8px var(--glow);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.line{background:transparent;border-color:var(--line2);color:var(--fg)}
+.btn.line:hover{border-color:var(--fg);box-shadow:none}
+.btn.sm{padding:11px 16px;font-size:11px}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.arrow{display:inline-block;transition:transform .3s var(--ease)}
+.btn:hover .arrow,.lnk:hover .arrow{transform:translateX(4px)}
+.lnk{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--acc2);display:inline-flex;gap:8px;align-items:center;padding:8px 0}
+/* titles */
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--acc2);font-weight:600}
+.eyebrow::before,.eyebrow.c::after{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+.sec-h{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;margin-bottom:clamp(36px,6vw,70px)}
+.h2{font-family:var(--fd);font-weight:500;font-size:clamp(38px,6vw,76px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.h2 em,.h1 em{font-style:italic;color:var(--acc2);font-weight:500}
+.orn{display:flex;align-items:center;gap:14px;color:var(--acc2);width:min(280px,70%)}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.orn::after{transform:scaleX(-1)}
+.orn b{width:7px;height:7px;border:1px solid currentColor;transform:rotate(45deg)}
+.lead{color:var(--mut);max-width:60ch;font-size:clamp(15px,1.6vw,18px)}
+.sec-h .lead{text-align:center}
+/* reveal from below */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .04em .16em;margin:-.1em -.04em -.16em}
+.wi{display:inline-block;transform:translateY(115%);transition:transform 1.05s var(--ease);transition-delay:calc(var(--i,0)*70ms + var(--d,0s));will-change:transform}
+.in .wi{transform:none}
+[data-r]{opacity:0;transform:translateY(42px);transition:opacity .9s var(--ease),transform 1.05s var(--ease);transition-delay:var(--d,0s);will-change:transform,opacity}
+[data-r].in{opacity:1;transform:none}
+.nojs [data-r]{opacity:1;transform:none}.nojs .wi{transform:none}
+@media(prefers-reduced-motion:reduce){.wi{transform:none!important;transition:none}[data-r]{opacity:1!important;transform:none!important;transition:none}html{scroll-behavior:auto}}
+/* grain / photo feel */
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.glcanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* cards */
+.card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);position:relative;transition:border-color .4s,transform .5s var(--ease),background .4s}
+.card:hover{border-color:rgba(224,80,79,.45)}
+.num-s{font-size:11px;letter-spacing:.3em;color:var(--acc2);font-weight:700}
+.ico{width:30px;height:30px;stroke:var(--fg);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.leader{display:flex;align-items:baseline;gap:12px}
+.leader .dots{flex:1;border-bottom:1px dotted var(--line2);transform:translateY(-5px);min-width:16px}
+.price{font-family:var(--fd);font-size:26px;font-variant-numeric:oldstyle-nums;color:var(--fg);white-space:nowrap}
+.badge{display:inline-block;background:var(--acc);color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:7px 13px}
+/* form */
+.field{display:flex;flex-direction:column;gap:8px}
+.field>span,.lab{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.inp{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line2);padding:15px 16px;outline:none;transition:border-color .3s,background .3s;border-radius:0;-webkit-appearance:none;appearance:none}
+.inp:focus{border-color:var(--acc2);background:rgba(255,255,255,.05)}
+.inp::placeholder{color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:11px 16px;border:1px solid var(--line2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--mut);transition:.3s;min-height:42px}
+.chip:hover{color:var(--fg);border-color:var(--fg)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip[disabled]{opacity:.28;text-decoration:line-through;pointer-events:none}
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.4s var(--ease)}
+.modal.open{opacity:1;visibility:visible}
+.modal .box{width:min(480px,100%);max-height:92vh;overflow:auto;background:var(--bg2);border:1px solid var(--line2);padding:34px 28px;transform:translateY(30px) scale(.98);transition:transform .6s var(--ease);position:relative}
+.modal.open .box{transform:none}
+.modal .x{position:absolute;right:10px;top:10px;width:44px;height:44px;font-size:22px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);z-index:120;background:var(--fg);color:#111;padding:13px 20px;font-size:13px;font-weight:600;opacity:0;transition:.45s var(--ease);pointer-events:none;max-width:calc(100% - 36px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:13px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+/* round rotating text */
+.spin{animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:520px){.crow{flex-wrap:wrap}.crow b{overflow-wrap:anywhere;font-size:22px}}
+
+.hero{padding:0;min-height:min(100svh,920px);display:flex;align-items:center;overflow:hidden;background:radial-gradient(110% 90% at 0% 45%,rgba(var(--accrgb),.16) 0%,#0d0e11 45%,var(--bg) 80%)}
+.hero .gl{position:absolute;top:0;right:0;bottom:0;width:58%;z-index:1}
+.hero .gl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,transparent 38%);pointer-events:none}
+.hero .wrap{position:relative;z-index:4;padding-top:clamp(40px,6vw,90px);padding-bottom:clamp(40px,6vw,90px)}
+.hero-in{max-width:620px;display:flex;flex-direction:column;gap:26px}
+.h1{font-family:var(--fd);font-weight:600;font-size:clamp(84px,15vw,190px);line-height:.88;letter-spacing:-.025em;color:var(--acc);margin-left:-.03em}
+.h1 .wi{background:linear-gradient(180deg,var(--acc2) 0%,var(--acc) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.05em}
+.sub{font-family:var(--fd);font-style:italic;font-size:clamp(22px,2.8vw,32px);color:var(--fg);line-height:1.2}
+.hero .lead{max-width:46ch}
+.cta{display:flex;flex-direction:column;gap:12px;max-width:440px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:20px 30px;border-top:1px solid var(--line);padding-top:22px;max-width:520px}
+.info .lab{display:block;margin-bottom:6px;font-size:10px;letter-spacing:.28em}
+.info b{font-family:var(--fd);font-size:22px;font-weight:500;letter-spacing:.02em}
+.info .ph{grid-column:1/-1}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);margin-right:8px}
+.dot.off{background:#e0553a;box-shadow:0 0 10px #e0553a}
+.hero .spinbadge{position:absolute;right:max(18px,3vw);bottom:clamp(20px,4vw,50px);z-index:4;width:120px;height:120px}
+.hero .spinbadge svg{width:100%;height:100%}
+.hero .spinbadge text{font-size:10.5px;letter-spacing:.26em;fill:var(--mut);font-family:var(--fb);text-transform:uppercase;font-weight:600}
+.spinbadge .c{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fd);font-size:30px;color:var(--acc2)}
+@media(max-width:820px){
+ .hero{align-items:flex-start;min-height:0}
+ .hero .gl{width:42%;height:250px;bottom:auto;top:4px;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+ .hero .gl::after{display:none}
+ .hero-in{max-width:none}
+ .h1{font-size:clamp(70px,20vw,130px)}
+ .hero-in{gap:20px}
+ .hero .eyebrow{margin-bottom:18px}
+ .hero .spinbadge{display:none}
+}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.feat>div{display:flex;gap:18px;align-items:center;padding:30px 26px;border-right:1px solid var(--line)}
+.feat>div:last-child{border:0}
+.feat b{display:block;font-family:var(--fd);font-size:23px;font-weight:500;line-height:1.1}
+.feat span{font-size:13px;color:var(--mut)}
+@media(max-width:900px){.feat{grid-template-columns:1fr 1fr}.feat>div:nth-child(2){border-right:0}.feat>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:520px){.feat{grid-template-columns:1fr}.feat>div{border-right:0;border-bottom:1px solid var(--line)}.feat>div:last-child{border:0}}
+/* services */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
+.sc{padding:30px 28px 24px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;transition:background .5s;position:relative}
+.sc:nth-child(3n){border-right:0}.sc:nth-last-child(-n+3){border-bottom:0}
+.sc:hover{background:linear-gradient(180deg,rgba(var(--accrgb),.12),transparent)}
+.sc h3{font-family:var(--fd);font-weight:500;font-size:28px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+.sc p{color:var(--mut);font-size:14.5px;flex:1}
+.sc .ft{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+.sc .ft .price{font-size:30px}
+.sc.on{background:linear-gradient(180deg,rgba(var(--accrgb),.2),transparent)}
+.sc .tick{position:absolute;right:20px;top:24px;width:22px;height:22px;border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;color:transparent;transition:.3s}
+.sc.on .tick{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:980px){.cards{grid-template-columns:1fr 1fr}.sc:nth-child(3n){border-right:1px solid var(--line)}.sc:nth-child(2n){border-right:0}.sc:nth-last-child(-n+3){border-bottom:1px solid var(--line)}.sc:nth-last-child(-n+2){border-bottom:0}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}.sc{border-right:0!important;border-bottom:1px solid var(--line)!important}.sc:last-child{border-bottom:0!important}}
+/* booking */
+.bk{display:grid;grid-template-columns:1fr 400px;gap:clamp(24px,4vw,56px);align-items:start}
+.bk>*{min-width:0}
+.bk .form{display:flex;flex-direction:column;gap:30px}
+.bk .step{display:flex;flex-direction:column;gap:14px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;padding:10px 8px;text-transform:none;letter-spacing:0}
+.day small{font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.day b{font-family:var(--fd);font-size:28px;line-height:1;font-weight:500}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.slots .chip{padding:11px 6px;text-align:center;letter-spacing:.06em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.err{font-style:normal;color:#ff7d78;font-size:12px;min-height:16px}
+.sum{position:sticky;top:calc(var(--hdr) + 20px + env(safe-area-inset-top,0px));border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(20,8,10,.6));padding:30px 26px}
+.sum h3{font-family:var(--fd);font-weight:500;font-size:40px;text-align:center;line-height:1}
+.sum .s{text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut);margin:10px 0 22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.sum-row{display:flex;justify-content:space-between;gap:18px;padding:9px 0;font-size:14.5px}
+.sum-row span:first-child{color:var(--mut)}
+.sum-row span:last-child{text-align:right;color:var(--fg)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding:18px 0}
+.tot .lab{letter-spacing:.28em}
+.tot b{font-family:var(--fd);font-size:40px;font-weight:500;font-variant-numeric:oldstyle-nums}
+.disc{min-height:18px;text-align:right;color:var(--ok);font-size:13px;margin-top:-10px;margin-bottom:12px}
+.sum .btn{width:100%}
+.mine{list-style:none;margin-top:18px;font-size:13px;color:var(--mut)}
+.mine li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.mine button{color:var(--acc2);font-size:12px;text-decoration:underline}
+@media(max-width:960px){.bk{grid-template-columns:1fr}.sum{position:static}}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+/* ticket */
+.tk{text-align:center}
+.tk .code{font-family:var(--fd);font-size:54px;color:var(--acc2);line-height:1;margin:10px 0 18px;letter-spacing:.04em}
+.tk dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;text-align:left;border-top:1px solid var(--line);padding-top:18px;margin-bottom:24px;font-size:14px}
+.tk dt{color:var(--mut)}.tk dd{text-align:right}
+/* contacts */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+.ct>div{padding:36px 34px}
+.ct>div:first-child{border-right:1px solid var(--line)}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.crow:last-of-type{border-bottom:0}
+.crow .lab{display:block;margin-bottom:4px}
+.crow b{font-family:var(--fd);font-weight:500;font-size:26px;font-variant-numeric:oldstyle-nums;word-break:break-word}
+.hrs{width:100%;border-collapse:collapse;font-size:15px}
+.hrs td{padding:11px 0;border-bottom:1px solid var(--line)}
+.hrs td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hrs tr.today td{color:var(--acc2);font-weight:700}
+.st{margin-top:22px;display:flex;align-items:center;font-size:14px}
+@media(max-width:820px){.ct{grid-template-columns:1fr}.ct>div:first-child{border-right:0;border-bottom:1px solid var(--line)}.ct>div{padding:26px 22px}}
+.cta-final{text-align:center;padding:clamp(80px,12vw,150px) 0;background:radial-gradient(70% 90% at 50% 100%,rgba(var(--accrgb),.38),transparent 70%)}
+.cta-final .h2{margin:20px 0 34px}
+/* ===== tires identity ===== */
+:root{--bg:#08090b;--bg2:#0e1013;--bg3:#14161a;--fg:#eef0f3;--mut:#9aa1ad;--dim:#5f6672;--acc:#ff7a1a;--acc2:#ffa54a;--accrgb:255,122,26;--glow:rgba(255,122,26,.38);--line:rgba(238,240,243,.11);--line2:rgba(238,240,243,.2);
+--fd:"Oswald","Arial Narrow","Roboto Condensed",Impact,sans-serif;--fb:"Manrope","Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+:root[data-season=winter]{--acc:#2fa8e6;--acc2:#6fd0ff;--accrgb:47,168,230;--glow:rgba(92,200,255,.38)}
+body::before{background:var(--bg)}
+.hdr{background:rgba(7,8,10,.74)}
+.btn{color:#0a0b0d}.btn.line{color:var(--fg)}
+.chip.on{color:#0a0b0d}.badge{color:#0a0b0d}
+::selection{color:#0a0b0d}
+.h2,.h1,.sec-h .h2,.brand,.sub,.crow b,.hrs td{text-transform:uppercase}
+.h2{font-weight:600;letter-spacing:.01em;line-height:1.04}
+.h2 em,.h1 em{font-style:normal;color:var(--acc)}
+.brand{font-weight:600;letter-spacing:.06em;font-size:24px}
+.brand i{width:12px;height:26px;border-radius:0;background:repeating-linear-gradient(135deg,var(--acc) 0 4px,#14161a 4px 8px);transform:skewX(-14deg)}
+.nav{font-size:12px}
+.h1{font-weight:700;letter-spacing:.01em;font-size:clamp(70px,13vw,172px);line-height:.92}
+.sub{font-family:var(--fd);font-style:normal;font-size:clamp(20px,2.4vw,28px);font-weight:400;letter-spacing:.06em;color:var(--fg)}
+.acc{color:var(--acc)}
+.price{font-family:var(--fd);font-weight:500;letter-spacing:.02em}
+.hero{background:radial-gradient(110% 90% at 0% 45%,rgba(var(--accrgb),.14) 0%,#0c0d10 45%,var(--bg) 80%),repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.012) 46px 47px)}
+.hero .gl{width:62%}
+.hero .gl::after{background:linear-gradient(90deg,var(--bg) 0%,transparent 34%)}
+.hero .spinbadge .c{font-family:var(--fd);font-size:34px}
+.sw{display:inline-flex;border:1px solid var(--line2);width:max-content;max-width:100%}
+.sw button{display:flex;align-items:center;gap:10px;padding:12px 22px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--mut);transition:.35s var(--ease);min-height:46px}
+.sw button .ico{width:20px;height:20px;stroke:currentColor}
+.sw button.on{background:var(--acc);color:#0a0b0d}
+.sw button:not(.on):hover{color:var(--fg)}
+.sc .ico{margin-bottom:2px}
+.sc p{font-size:14.5px}
+.sc .ft small{color:var(--mut);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.sc .ft .price{font-size:28px}
+.feat b{font-family:var(--fd);font-weight:500;font-size:22px;text-transform:uppercase;letter-spacing:.03em}
+/* posts */
+.bays{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.bay{padding:26px 24px;display:flex;flex-direction:column;gap:12px;border-right:1px solid var(--line);position:relative;transition:background .5s}
+.bay:last-child{border-right:0}
+.bay .n{font-family:var(--fd);font-size:64px;line-height:.9;color:var(--dim);font-weight:500}
+.bay.busy .n{color:var(--acc)}
+.bay h4{font-family:var(--fd);font-size:20px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.bay .bar{height:3px;background:var(--line);position:relative;overflow:hidden}
+.bay .bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 12px var(--glow);transition:width 1s linear}
+.bay .st{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--mut);min-height:40px}
+.bay .st b{color:var(--fg);font-weight:600;font-size:14px}
+.bay.free{background:linear-gradient(180deg,rgba(var(--accrgb),.1),transparent)}
+.bay.free .st b{color:var(--ok)}
+@media(max-width:900px){.bays{grid-template-columns:1fr 1fr}.bay:nth-child(2){border-right:0}.bay:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:420px){.bays{grid-template-columns:1fr}.bay{border-right:0!important;border-bottom:1px solid var(--line)}.bay:last-child{border-bottom:0}}
+/* calc */
+.calc{display:grid;grid-template-columns:1fr 400px;gap:clamp(24px,4vw,56px);align-items:start}
+.calc>*{min-width:0}
+.cl{display:flex;flex-direction:column;gap:30px}
+.step{display:flex;flex-direction:column;gap:14px}
+.step.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.step.two>div{display:flex;flex-direction:column;gap:14px}
+.stepper{display:inline-flex;align-items:stretch;border:1px solid var(--line2);width:max-content}
+.stepper button{width:52px;font-size:24px;color:var(--fg);transition:.25s}
+.stepper button:hover{background:var(--acc);color:#0a0b0d}
+.stepper b{min-width:60px;display:grid;place-items:center;font-family:var(--fd);font-size:30px;font-weight:500;border-inline:1px solid var(--line2)}
+.tg{display:inline-flex;align-items:center;gap:14px;border:1px solid var(--line2);padding:11px 16px;min-height:54px;font-size:14px;color:var(--mut);transition:.3s;text-align:left}
+.tg i{width:40px;height:22px;border:1px solid var(--line2);position:relative;flex:none;transition:.3s}
+.tg i::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;background:var(--mut);transition:.3s var(--ease)}
+.tg.on{color:var(--fg);border-color:var(--acc)}
+.tg.on i{background:rgba(var(--accrgb),.25);border-color:var(--acc)}
+.tg.on i::after{left:21px;background:var(--acc)}
+.ckl{display:flex;flex-direction:column;border:1px solid var(--line)}
+.ck{display:flex;align-items:center;gap:16px;padding:16px 18px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .3s}
+.ck:last-child{border-bottom:0}
+.ck:hover{background:rgba(255,255,255,.025)}
+.ck input{position:absolute;opacity:0;pointer-events:none}
+.ck .bx{width:22px;height:22px;border:1px solid var(--line2);display:grid;place-items:center;flex:none;transition:.3s;font-size:13px;color:transparent}
+.ck input:checked+.bx{background:var(--acc);border-color:var(--acc);color:#0a0b0d}
+.ck input:focus-visible+.bx{outline:2px solid var(--acc2);outline-offset:3px}
+.ck .tx{flex:1;min-width:0;display:flex;flex-direction:column;font-size:15px;font-weight:600}
+.ck .tx small{font-weight:400;color:var(--mut);font-size:13px}
+.ck .p{font-family:var(--fd);font-size:20px;letter-spacing:.02em;white-space:nowrap;color:var(--acc2)}
+.sum .lines{display:flex;flex-direction:column}
+.sum .lines>div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;font-size:14px;border-bottom:1px dotted var(--line2)}
+.sum .lines>div span:first-child{color:var(--mut)}
+.sum .lines>div span:last-child{font-family:var(--fd);font-size:18px;white-space:nowrap}
+.tot b{font-family:var(--fd);font-weight:600;font-size:44px;color:var(--acc)}
+.eta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.eta b{font-family:var(--fd);font-size:22px;font-weight:500;letter-spacing:.03em}
+@media(max-width:960px){.calc{grid-template-columns:1fr}.sum{position:static}}
+@media(max-width:520px){.step.two{grid-template-columns:1fr}.ck{padding:14px}}
+/* decoder */
+.dec{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,70px);align-items:start}
+.dec>*{min-width:0}
+.inp.big{font-family:var(--fd);font-size:clamp(26px,4.5vw,42px);padding:16px 18px;letter-spacing:.04em;text-transform:uppercase}
+.pre{margin-top:16px}
+.hint2{margin-top:16px;color:var(--dim);font-size:13px}
+.dl{border:1px solid var(--line)}
+.dl .r{display:grid;grid-template-columns:110px 1fr;gap:6px 18px;padding:18px 22px;border-bottom:1px solid var(--line);align-items:center}
+.dl .r:last-child{border-bottom:0}
+.dl .k{font-family:var(--fd);font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.dl .v b{font-family:var(--fd);font-size:24px;font-weight:500;letter-spacing:.02em}
+.dl .v small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.dl .m{grid-column:1/-1;height:3px;background:var(--line);position:relative}
+.dl .m i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 12px var(--glow);transition:width .6s var(--ease)}
+.dl .bad{padding:26px;color:#ff8a80}
+@media(max-width:860px){.dec{grid-template-columns:1fr}}
+@media(max-width:480px){.dl .r{grid-template-columns:1fr;gap:4px}}
+/* temperature */
+.tm{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.big-t{display:flex;align-items:baseline;gap:20px;justify-content:center;flex-wrap:wrap}
+.big-t b{font-family:var(--fd);font-size:clamp(70px,14vw,140px);font-weight:600;line-height:1;color:var(--fg)}
+.scale .bar{height:10px;background:linear-gradient(90deg,#2f7bff 0%,#6fd0ff 28%,#9be66a 52%,#ffc247 68%,var(--acc) 100%);position:relative}
+.scale .bar i{position:absolute;top:-8px;width:3px;height:26px;background:#fff;box-shadow:0 0 14px #fff;transform:translateX(-50%);transition:left .15s}
+.scale .tk{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:12px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;background:transparent;height:36px;cursor:pointer;margin-top:-8px}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line2)}
+input[type=range]::-moz-range-track{height:2px;background:var(--line2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:0;background:var(--acc);border:0;margin-top:-12px;box-shadow:0 0 0 6px rgba(var(--accrgb),.2);transform:rotate(45deg)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:0;background:var(--acc);border:0;box-shadow:0 0 0 6px rgba(var(--accrgb),.2);transform:rotate(45deg)}
+.verdict{border:1px solid var(--line2);border-left:3px solid var(--vc,var(--acc));padding:26px 28px;background:linear-gradient(90deg,rgba(255,255,255,.03),transparent)}
+.verdict h3{font-family:var(--fd);font-weight:600;font-size:34px;text-transform:uppercase;letter-spacing:.02em;color:var(--vc,var(--acc));margin-bottom:8px;line-height:1.1}
+.verdict p{color:var(--mut);max-width:62ch}
+.verdict .btn{margin-top:18px}
+/* ticket extras */
+.tk .bay{font-family:var(--fd);font-size:22px;letter-spacing:.2em;color:var(--fg);margin:-8px 0 16px}
+.tk .code{font-weight:600}
+.barcode{display:flex;height:54px;gap:2px;margin-bottom:22px;padding:6px;background:#eef0f3}
+.barcode i{display:block;height:100%}
+.crow b{font-family:var(--fd);letter-spacing:.03em;font-weight:500;font-size:24px}
+.tot .lab{letter-spacing:.28em}
+.sum h3{text-transform:uppercase;letter-spacing:.04em;font-family:var(--fd);font-weight:600}
+.cta-final{background:radial-gradient(70% 90% at 50% 100%,rgba(var(--accrgb),.3),transparent 70%)}
+.day b{font-family:var(--fd)}
+.tk .code,.pkg .big{font-family:var(--fd)}
+@media(max-width:820px){
+ .hero .gl{width:46%;height:260px;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+ .hero .gl::after{display:none}
+ .h1{font-size:clamp(58px,19vw,120px)}
+ .sw button{padding:11px 18px}
+}
+
+</style>
+<div class="nojs-guard"></div>
+<header class="hdr"><div class="wrap">
+ <a class="brand" href="#top" aria-label="Пит-Стоп"><i></i>Пит-Стоп</a>
+ <nav class="nav" aria-label="Разделы"><a href="#services">Услуги</a><a href="#calc">Расчёт</a><a href="#size">Размер шин</a><a href="#temp">Сезон</a><a href="#book">Запись</a><a href="#contacts">Контакты</a></nav>
+ <a class="btn sm" href="#book">Записаться</a>
+ <button class="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+</div><div class="prog"></div></header>
+<div class="drawer" aria-label="Меню"><a href="#services">Услуги</a><a href="#calc">Расчёт</a><a href="#size">Размер шин</a><a href="#temp">Сезон</a><a href="#book">Запись</a><a href="#contacts">Контакты</a></div>
+
+<main id="top">
+<section class="hero grain">
+ <div class="gl"><canvas class="glcanvas" id="glWheel" aria-hidden="true"></canvas></div>
+ <div class="wrap"><div class="hero-in">
+  <span class="eyebrow" data-r>Шиномонтаж · ежедневно 8:00–22:00</span>
+  <h1 class="h1" data-split>Пит-Стоп</h1>
+  <p class="sub" data-r style="--d:.3s"><span id="subSeason">Переобуем на лето за 30 минут</span></p>
+  <p class="lead" data-r style="--d:.4s">Четыре поста, динамометрические ключи и балансировка до грамма. Запишитесь на удобное время и заезжайте без очереди.</p>
+  <div class="sw" role="group" aria-label="Сезон" data-r style="--d:.5s">
+   <button type="button" class="on" id="sSum" aria-pressed="true"><svg class="ico" viewBox="0 0 32 32"><circle cx="16" cy="16" r="5.5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3"/></svg>Лето</button>
+   <button type="button" id="sWin" aria-pressed="false"><svg class="ico" viewBox="0 0 32 32"><path d="M16 3v26M5 9.5l22 13M27 9.5 5 22.5M12 5l4 3 4-3M12 27l4-3 4 3"/></svg>Зима</button>
+  </div>
+  <div class="cta" data-r style="--d:.55s"><a class="btn" href="#book">Записаться онлайн <span class="arrow">→</span></a><a class="btn line" href="#calc">Рассчитать стоимость</a></div>
+  <div class="info" data-r style="--d:.65s">
+   <div><span class="lab">Адрес</span><b>Индустриальная ул., 9</b></div>
+   <div><span class="lab">Сейчас</span><b><span class="dot" id="dot"></span><span id="stNow">8:00–22:00</span></b></div>
+   <div class="ph"><span class="lab">Телефон</span><b>+7 (900) 111-22-33</b></div>
+  </div>
+ </div></div>
+ <div class="spinbadge" aria-hidden="true"><svg viewBox="0 0 120 120" class="spin"><defs><path id="cc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#cc">4 поста · 30 минут · без очереди · </textPath></text></svg><div class="c">R</div></div>
+</section>
+
+<div class="wrap" style="padding-block:0"><div class="feat" data-stagger>
+ <div><svg class="ico" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg><p><b>30 минут</b><span>четыре колеса под ключ</span></p></div>
+ <div><svg class="ico" viewBox="0 0 32 32"><path d="M5 22 22 5l5 5L10 27z"/><path d="M8 26l-3 3"/></svg><p><b>Динамометрия</b><span>протяжка ключом с моментом</span></p></div>
+ <div><svg class="ico" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="3"/><path d="M16 4v9M16 19v9M4 16h9M19 16h9"/></svg><p><b>Баланс до грамма</b><span>руль не бьёт на трассе</span></p></div>
+ <div><svg class="ico" viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="19" rx="2"/><path d="M4 15h24M12 8v7M20 8v7"/></svg><p><b>Хранение шин</b><span>сухой склад, бирки, чехлы</span></p></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+ <div class="sec-h"><span class="eyebrow c" data-r>Услуги</span><h2 class="h2" data-split>Что мы <em>делаем</em></h2><div class="orn" data-r><b></b></div></div>
+ <div class="cards" id="cards"></div>
+</div></section>
+
+<section id="posts" style="background:linear-gradient(180deg,transparent,rgba(255,122,26,.05),transparent)"><div class="wrap">
+ <div class="sec-h"><span class="eyebrow c" data-r>Загрузка</span><h2 class="h2" data-split>Посты <em>сейчас</em></h2><p class="lead" data-r>Свободно постов: <b id="freeBays" class="acc">1</b> из 4. Данные для демонстрации, обновляются каждые полторы секунды.</p></div>
+ <div class="bays" id="bays" data-r></div>
+</div></section>
+
+<section id="calc"><div class="wrap">
+ <div class="sec-h"><span class="eyebrow c" data-r>Калькулятор</span><h2 class="h2" data-split>Сколько это <em>стоит</em></h2><p class="lead" data-r>Выберите размер диска, тип авто и набор работ. Цена и время пересчитываются сразу.</p></div>
+ <div class="calc">
+  <div class="cl">
+   <div class="step" data-r><span class="lab">Радиус диска · <b id="rLab" class="acc">R16</b></span><div class="chips" id="cR"></div></div>
+   <div class="step" data-r><span class="lab">Тип автомобиля</span><div class="chips" id="cT"></div></div>
+   <div class="step two" data-r>
+    <div><span class="lab">Количество колёс</span><div class="stepper"><button type="button" id="wm" aria-label="Меньше">−</button><b id="wn">4</b><button type="button" id="wp" aria-label="Больше">+</button></div></div>
+    <div><span class="lab">Низкий профиль</span><button type="button" class="tg" id="lp" role="switch" aria-checked="false"><i></i><span>Профиль 45 и ниже</span></button></div>
+   </div>
+   <div class="step" data-r><span class="lab">Работы</span><div class="ckl" id="cS"></div></div>
+  </div>
+  <aside class="sum" data-r>
+   <h3>Расчёт</h3><div class="s">Ваш заказ</div>
+   <div class="lines" id="lines"></div>
+   <div class="tot"><span class="lab">Итого</span><b id="digits">—</b></div>
+   <div class="eta"><span class="lab">Время работ</span><b id="eta">—</b></div>
+   <a class="btn" href="#book" id="toBook">Записаться с этим набором <span class="arrow">→</span></a>
+  </aside>
+ </div>
+</div></section>
+
+<section id="size" style="background:linear-gradient(180deg,transparent,rgba(255,122,26,.05),transparent)"><div class="wrap">
+ <div class="sec-h"><span class="eyebrow c" data-r>Шины</span><h2 class="h2" data-split>Расшифровка <em>размера</em></h2><p class="lead" data-r>Введите маркировку с боковины, например 205/55 R16 91V, и получите объяснение каждой цифры.</p></div>
+ <div class="dec">
+  <div data-r>
+   <label class="field"><span>Маркировка шины</span><input class="inp big" id="sz" value="205/55 R16 91V" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="szHint"></label>
+   <div class="chips pre" id="pre"></div>
+   <p class="hint2" id="szHint">Формат: ширина / профиль, радиус, индекс нагрузки и скорости.</p>
+  </div>
+  <div class="dl" id="dl" data-r></div>
+ </div>
+</div></section>
+
+<section id="temp"><div class="wrap">
+ <div class="sec-h"><span class="eyebrow c" data-r>Сезон</span><h2 class="h2" data-split>Какая резина <em>нужна сейчас</em></h2><p class="lead" data-r>Передвиньте ползунок на температуру воздуха, которая держится несколько дней.</p></div>
+ <div class="tm" data-r>
+  <div class="big-t"><b id="tval">+5°</b><span class="lab">температура воздуха</span></div>
+  <div class="scale"><div class="bar"><i id="mk"></i></div><div class="tk"><span>−25°</span><span>−10°</span><span>0°</span><span>+7°</span><span>+15°</span><span>+25°</span></div></div>
+  <input type="range" id="trg" min="-25" max="25" value="5" aria-label="Температура воздуха">
+  <div class="verdict" id="verdict"></div>
+ </div>
+</div></section>
+
+<section id="book" style="background:linear-gradient(180deg,transparent,rgba(255,122,26,.05))"><div class="wrap">
+ <div class="sec-h"><span class="eyebrow c" data-r>Запись онлайн</span><h2 class="h2" data-split>Выберите <em>время</em></h2><p class="lead" data-r>Данные хранятся только в вашем браузере. Занятость слотов задана для демонстрации.</p></div>
+ <div class="bk">
+  <form class="form" id="bf" novalidate>
+   <div class="step" data-r><span class="lab">1 · Дата</span><div class="days" id="bD"></div></div>
+   <div class="step" data-r><span class="lab">2 · Время</span><div class="slots" id="bT"></div><em class="err" id="eT"></em></div>
+   <div class="two" data-r>
+    <label class="field"><span>Имя</span><input class="inp" id="bN" autocomplete="name" placeholder="Как к вам обращаться"><em class="err" id="eN"></em></label>
+    <label class="field"><span>Телефон</span><input class="inp" id="bP" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"><em class="err" id="eP"></em></label>
+   </div>
+   <div class="two" data-r>
+    <label class="field"><span>Автомобиль</span><input class="inp" id="bC" placeholder="Например, Kia Rio"></label>
+    <label class="field"><span>Госномер</span><input class="inp" id="bG" placeholder="А123ВС 77" maxlength="10"></label>
+   </div>
+   <button class="btn" type="submit" data-r>Подтвердить запись <span class="arrow">→</span></button>
+  </form>
+  <aside class="sum" data-r>
+   <h3>Пит-Стоп</h3><div class="s">Ваша запись</div>
+   <div id="sumR"></div>
+   <ul class="mine" id="mine"></ul>
+  </aside>
+ </div>
+</div></section>
+
+<section id="contacts"><div class="wrap">
+ <div class="sec-h"><span class="eyebrow c" data-r>Контакты</span><h2 class="h2" data-split>Как нас <em>найти</em></h2></div>
+ <div class="ct" data-r>
+  <div>
+   <div class="crow"><div><span class="lab">Адрес</span><b>Индустриальная ул., 9</b></div><button class="btn line sm" type="button" data-copy="Индустриальная ул., 9" data-msg="Адрес скопирован">Копировать</button></div>
+   <div class="crow"><div><span class="lab">Телефон</span><b>+7 (900) 111-22-33</b></div><button class="btn line sm" type="button" data-copy="+7 (900) 111-22-33" data-msg="Телефон скопирован">Копировать</button></div>
+   <div class="crow"><div><span class="lab">Почта</span><b>service@pitstop.example</b></div><button class="btn line sm" type="button" data-copy="service@pitstop.example" data-msg="Почта скопирована">Копировать</button></div>
+   <div class="crow"><div><span class="lab">Мессенджер</span><b>@pitstop.tyres</b></div><button class="btn line sm" type="button" data-copy="@pitstop.tyres" data-msg="Ник скопирован">Копировать</button></div>
+  </div>
+  <div>
+   <table class="hrs" id="hours"></table>
+   <div class="st"><span class="dot" id="dot2"></span><span id="stTxt"></span></div>
+  </div>
+ </div>
+</div></section>
+
+<div class="cta-final"><div class="wrap"><span class="eyebrow c" data-r>Заезжайте</span><h2 class="h2" data-split>Свободный пост <em>ждёт вас</em></h2><a class="btn" href="#book" data-r>Записаться онлайн <span class="arrow">→</span></a></div></div>
+</main>
+<footer><div class="wrap"><span>© 2026 Пит-Стоп · шиномонтаж</span><span>Демонстрационный сайт. Телефон, адрес и почта вымышлены.</span></div></footer>
+
+<div class="modal" id="ticket" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Запись подтверждена"><div class="box tk">
+ <button class="x" type="button" data-close aria-label="Закрыть">×</button>
+ <span class="eyebrow c">Запись подтверждена</span><div class="code" id="tkN"></div><div class="bay" id="tkP"></div>
+ <dl id="tkL"></dl>
+ <div class="barcode" id="tkB" aria-hidden="true"></div>
+ <button class="btn" type="button" data-close style="width:100%">Отлично</button>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>document.documentElement.classList.add('nojs')</script>
+<script>/* ===== CORE JS: reveal-from-below, header, progress, toast, copy, modal, GL runner ===== */
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+window.$=$;window.$$=$$;
+var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){}
+/* split headings into words, each rising from a mask */
+function split(el){
+  var n=0;
+  (function walk(node){
+    $$(':scope',node);
+    Array.prototype.slice.call(node.childNodes).forEach(function(c){
+      if(c.nodeType===3){
+        var parts=c.textContent.split(/(\s+)/),f=document.createDocumentFragment();
+        parts.forEach(function(p){
+          if(!p)return;
+          if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return}
+          var w=document.createElement('span');w.className='w';
+          var i=document.createElement('span');i.className='wi';i.style.setProperty('--i',n++);i.textContent=p;
+          w.appendChild(i);f.appendChild(w);
+        });
+        c.parentNode.replaceChild(f,c);
+      }else if(c.nodeType===1&&c.tagName!=='BR'&&!c.classList.contains('w')){walk(c)}
+    });
+  })(el);
+  el.setAttribute('aria-label',el.textContent.replace(/\s+/g,' ').trim());
+}
+var io=null;
+function mk(){
+  if(io||!('IntersectionObserver' in window))return;
+  io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+}
+function scan(root){
+  root=root||document;mk();
+  $$('[data-stagger]',root).forEach(function(p){
+    Array.prototype.slice.call(p.children).forEach(function(c,i){if(!c.hasAttribute('data-r')){c.setAttribute('data-r','');c.style.setProperty('--d',(i*0.09)+'s')}});
+    p.removeAttribute('data-stagger');
+  });
+  $$('[data-split]:not([data-done])',root).forEach(function(el){split(el);el.setAttribute('data-done','1');el.setAttribute('data-obs','')});
+  var els=$$('[data-obs],[data-r]:not(.in)',root);
+  els.forEach(function(el){
+    if(el.__o)return;el.__o=1;
+    if(!io||reduce){el.classList.add('in')}else io.observe(el);
+  });
+  /* fail-safe: never leave content hidden */
+  setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in')})},2500);
+}
+window.Reveal={scan:scan};
+/* header, progress, active nav */
+function hdr(){
+  var p=$('.prog'),h=$('.hdr'),links=$$('.nav a'),secs=links.map(function(a){return $(a.getAttribute('href'))}).filter(Boolean);
+  function on(){
+    var d=document.documentElement,max=d.scrollHeight-innerHeight;
+    if(p)p.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+    var cur=null;secs.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+    links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});
+  }
+  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
+  var b=$('.burger'),dr=$('.drawer');
+  if(b&&dr){
+    var set=function(o){dr.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+    b.addEventListener('click',function(){set(!dr.classList.contains('open'))});
+    $$('a',dr).forEach(function(a){a.addEventListener('click',function(){set(false)})});
+    addEventListener('resize',function(){if(innerWidth>900)set(false)});
+  }
+}
+/* toast */
+var tt;window.toast=function(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2600)};
+/* copy */
+window.copyText=function(txt,msg){
+  function fb(){try{var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast(msg||'Скопировано')}catch(e){toast(txt)}}
+  try{navigator.clipboard.writeText(txt).then(function(){toast(msg||'Скопировано')},fb)}catch(e){fb()}
+};
+document.addEventListener('click',function(e){var c=e.target.closest('[data-copy]');if(c){e.preventDefault();copyText(c.getAttribute('data-copy'),c.getAttribute('data-msg')||'Скопировано')}});
+/* modal */
+window.openModal=function(id){var m=$('#'+id);if(m){m.classList.add('open');m.setAttribute('aria-hidden','false');var f=$('button,input',m);f&&f.focus&&setTimeout(function(){f.focus({preventScroll:true})},50)}};
+window.closeModal=function(id){var m=$('#'+id);if(m){m.classList.remove('open');m.setAttribute('aria-hidden','true')}};
+document.addEventListener('click',function(e){var x=e.target.closest('[data-close]');if(x){var m=x.closest('.modal');m&&closeModal(m.id)}else if(e.target.classList&&e.target.classList.contains('modal'))closeModal(e.target.id)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$$('.modal.open').forEach(function(m){closeModal(m.id)})});
+/* phone mask */
+window.maskPhone=function(inp){
+  inp.addEventListener('input',function(){
+    var d=inp.value.replace(/\D/g,'');if(d[0]==='8'||d[0]==='7')d=d.slice(1);d=d.slice(0,10);
+    var s='+7';if(d.length)s+=' ('+d.slice(0,3);if(d.length>=3)s+=')';if(d.length>3)s+=' '+d.slice(3,6);if(d.length>6)s+='-'+d.slice(6,8);if(d.length>8)s+='-'+d.slice(8,10);
+    inp.value=d.length?s:'';
+  });
+};
+/* storage */
+window.store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+window.rub=function(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'};
+document.addEventListener('DOMContentLoaded',function(){document.documentElement.classList.remove('nojs');hdr();scan()});
+if(document.readyState!=='loading'){document.documentElement.classList.remove('nojs');hdr();scan()}
+})();
+</script>
+<script>/* ===== GL: tiny raymarching "3D render" runner (WebGL1, no libs) ===== */
+(function(){
+var PRE=`precision highp float;
+uniform float iTime;uniform vec2 iRes;uniform vec2 iMouse;uniform float iScroll;uniform vec3 uA;uniform vec3 uB;uniform float uK;
+#define PI 3.14159265
+float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p=p*2.03+1.7;a*=.5;}return s;}
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float sdSphere(vec3 p,float r){return length(p)-r;}
+float sdBox(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
+float sdRBox(vec3 p,vec3 b,float r){return sdBox(p,b-r)-r;}
+float sdTorus(vec3 p,vec2 t){vec2 q=vec2(length(p.xz)-t.x,p.y);return length(q)-t.y;}
+float sdCyl(vec3 p,float r,float h){vec2 d=abs(vec2(length(p.xz),p.y))-vec2(r,h);return min(max(d.x,d.y),0.)+length(max(d,0.));}
+float sdRCyl(vec3 p,float r,float h,float rr){vec2 d=abs(vec2(length(p.xz),p.y))-vec2(r-rr,h-rr);return min(max(d.x,d.y),0.)+length(max(d,0.))-rr;}
+float sdCaps(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-r;}
+float sdEll(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/k1;}
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float smax(float a,float b,float k){return -smin(-a,-b,k);}
+vec2 mn(vec2 a,vec2 b){return a.x<b.x?a:b;}
+vec2 map(vec3 p);
+vec3 env(vec3 r);
+vec3 nrm(vec3 p){vec2 e=vec2(.0012,0);return normalize(vec3(map(p+e.xyy).x-map(p-e.xyy).x,map(p+e.yxy).x-map(p-e.yxy).x,map(p+e.yyx).x-map(p-e.yyx).x));}
+float sshadow(vec3 ro,vec3 rd,float k){float res=1.,t=.04;for(int i=0;i<28;i++){float h=map(ro+rd*t).x;res=min(res,k*h/t);t+=clamp(h,.02,.4);if(res<.002||t>6.)break;}return clamp(res,0.,1.);}
+float calcAO(vec3 p,vec3 n){float o=0.,s=1.;for(int i=1;i<=4;i++){float h=.03+.11*float(i);o+=(h-map(p+n*h).x)*s;s*=.72;}return clamp(1.-1.6*o,0.,1.);}
+vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+float fres(vec3 n,vec3 rd,float f0){return f0+(1.-f0)*pow(1.-clamp(dot(n,-rd),0.,1.),5.);}
+`;
+var EPI=`
+vec3 camPos();vec3 camTarget();float camFov();vec3 shade(vec3 p,vec3 n,vec3 rd,float m,float t);vec3 bg(vec3 rd,vec2 uv);
+void main(){
+  vec2 fc=gl_FragCoord.xy;vec2 uv=(2.*fc-iRes)/iRes.y;
+  vec3 ro=camPos(),ta=camTarget();vec3 ww=normalize(ta-ro),uu=normalize(cross(ww,vec3(0,1,0))),vv=cross(uu,ww);
+  vec3 rd=normalize(uv.x*uu+uv.y*vv+camFov()*ww);
+  float t=.0;float m=-1.;
+  for(int i=0;i<110;i++){vec2 h=map(ro+rd*t);if(h.x<.0009*t){m=h.y;break;}t+=h.x*.9;if(t>24.)break;}
+  vec3 col;
+  if(m>=0.){vec3 p=ro+rd*t;vec3 n=nrm(p);col=shade(p,n,rd,m,t);}
+  else col=bg(rd,uv);
+  col=aces(col*1.05);
+  vec2 q=fc/iRes;col*=.55+.45*pow(16.*q.x*q.y*(1.-q.x)*(1.-q.y),.18);
+  col+=(hash21(fc+fract(iTime)*77.)-.5)*.022;
+  gl_FragColor=vec4(pow(col,vec3(.4545)),1.);
+}`;
+var VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+function sh(gl,t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
+window.GL={
+ scene:function(canvas,code,opt){
+  opt=opt||{};
+  var gl=canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:false});
+  if(!gl){canvas.style.display='none';return null}
+  var fs=sh(gl,gl.FRAGMENT_SHADER,PRE+code+EPI),vs=sh(gl,gl.VERTEX_SHADER,VS);
+  if(!fs||!vs){canvas.style.display='none';return null}
+  var pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){canvas.style.display='none';return null}
+  gl.useProgram(pr);
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var U={};['iTime','iRes','iMouse','iScroll','uA','uB','uK'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+  var st={q:opt.quality||1,vis:true,t0:performance.now(),mx:0,my:0,tx:0,ty:0,a:opt.a||[1,1,1],b:opt.b||[1,1,1],k:opt.k||0,frames:0,acc:0,last:0,raf:0,still:false};
+  var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){}
+  function size(){var d=Math.min(devicePixelRatio||1,1.6)*st.q,r=canvas.getBoundingClientRect();var w=Math.max(2,Math.round(r.width*d)),h=Math.max(2,Math.round(r.height*d));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}gl.viewport(0,0,canvas.width,canvas.height)}
+  function draw(now){
+    st.raf=0;
+    if(st.last){var dt=now-st.last;st.acc+=dt;st.frames++;if(st.frames>=20){var avg=st.acc/st.frames;if(avg>34&&st.q>.45){st.q*=.8}st.frames=0;st.acc=0}}
+    st.last=now;
+    size();
+    st.mx+=(st.tx-st.mx)*.06;st.my+=(st.ty-st.my)*.06;
+    gl.uniform1f(U.iTime,reduce?(opt.still||3):(now-st.t0)/1000+(opt.t0||0));
+    gl.uniform2f(U.iRes,canvas.width,canvas.height);gl.uniform2f(U.iMouse,st.mx,st.my);
+    gl.uniform1f(U.iScroll,scrollY/Math.max(1,innerHeight));
+    gl.uniform3fv(U.uA,st.a);gl.uniform3fv(U.uB,st.b);gl.uniform1f(U.uK,st.k);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    if(!reduce&&st.vis&&!document.hidden)st.raf=requestAnimationFrame(draw);
+  }
+  function kick(){if(!st.raf)st.raf=requestAnimationFrame(draw)}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){st.vis=es[0].isIntersecting;if(st.vis){st.last=0;kick()}}).observe(canvas)}
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){st.last=0;kick()}});
+  var host=opt.host||canvas.parentElement;
+  host.addEventListener('pointermove',function(e){var r=host.getBoundingClientRect();st.tx=((e.clientX-r.left)/r.width-.5)*2;st.ty=((e.clientY-r.top)/r.height-.5)*2});
+  host.addEventListener('pointerleave',function(){st.tx=0;st.ty=0});
+  addEventListener('resize',function(){if(reduce)kick()});
+  canvas.addEventListener('webglcontextlost',function(e){e.preventDefault()});
+  kick();
+  return {set:function(k,v){st[k]=v;if(reduce)kick()},state:st,kick:kick};
+ }
+};
+})();
+</script>
+<script>window.SH={"wheel":"vec3 Q(vec3 p){p.xz=rot(-.62+iMouse.x*.3)*p.xz;p.yz=rot(.1+iMouse.y*.1)*p.yz;return p;}\nfloat TA(){return iTime*.22;}\nfloat sdr2(vec2 p,vec2 b,float r){vec2 d=abs(p)-b+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}\nvec2 map(vec3 p){\n  vec3 q=Q(p);vec3 s=q;s.xy=rot(TA())*s.xy;\n  float r=length(s.xy);float a=atan(s.y,s.x);\n  // --- tyre\n  float tyre=sdr2(vec2(r-.82,s.z),vec2(.2,.215),.09);\n  float u=fract(a*10.18592+abs(s.z)*2.3);float ln=abs(u-.5);\n  float g1=smoothstep(.36,.46,ln);\n  float g2=smoothstep(.016,.0,abs(abs(s.z)-.085)-.012);\n  float wt=smoothstep(.9,.96,r)*smoothstep(.19,.15,abs(s.z));\n  tyre+=.03*max(g1*smoothstep(.02,.06,abs(s.z)),g2)*wt;\n  tyre-=.004*smoothstep(.012,.0,abs(r-.76)-.004)*smoothstep(.12,.18,abs(s.z));\n  tyre-=.003*smoothstep(.012,.0,abs(r-.7)-.003)*smoothstep(.12,.18,abs(s.z));\n  vec2 res=vec2(tyre*.8,1.);\n  // --- rim\n  float lip=length(vec2(r-.607,s.z-.187))-.042;\n  float barrel=max(abs(r-.58)-.016,abs(s.z)-.2);\n  float back=max(r-.6,abs(s.z+.2)-.012);\n  res=mn(res,vec2(min(back,barrel),3.));\n  res=mn(res,vec2(lip,2.));\n  float sec=.6283185;float aa=mod(a+sec*.5,sec)-sec*.5;\n  vec2 sp=vec2(r*cos(aa),r*sin(aa));\n  float w=mix(.032,.062,smoothstep(.1,.58,sp.x));\n  float zf=.035+.15*pow(clamp(r/.6,0.,1.),2.);\n  float spoke=length(max(vec2(abs(sp.y)-w,abs(s.z-zf)-.03),0.))-.012;\n  spoke=max(spoke,max(.08-r,r-.598));\n  vec3 hp=vec3(s.x,s.z-.07,s.y);\n  float hub=sdRCyl(hp,.17,.05,.02);\n  float a5=mod(a+.6283,1.2566)-.6283;\n  vec2 lg=vec2(r*cos(a5)-.105,r*sin(a5));\n  float lug=max(length(lg)-.022,abs(s.z-.125)-.03);\n  res=mn(res,vec2(min(smin(spoke,hub,.03),lug),2.));\n  float cap=sdRCyl(vec3(s.x,s.z-.12,s.y),.062,.022,.01);\n  res=mn(res,vec2(cap,6.));\n  // --- brake disc\n  float bd=max(max(abs(s.z+.09)-.016,r-.5),.2-r);\n  float a24=mod(a+.1309,.2618)-.1309;vec2 hl=vec2(r*cos(a24)-.37,r*sin(a24));\n  bd=max(bd,-(length(hl)-.017));\n  bd=min(bd,max(max(abs(s.z+.06)-.04,r-.2),r-.05-0.)*1.+0.);\n  res=mn(res,vec2(bd,4.));\n  // --- caliper (static)\n  float qr=length(q.xy);float qa=atan(q.y,q.x);\n  float da=abs(mod(qa-.95+3.14159265,6.2831853)-3.14159265);\n  vec3 cq=vec3(qr-.43,da*qr,q.z+.095);\n  float cal=length(max(abs(cq)-vec3(.115,.13,.07)+.02,0.))-.02;\n  res=mn(res,vec2(cal,5.));\n  return res;\n}\nvec3 env(vec3 r){\n  vec3 c=vec3(.012,.012,.016);\n  float a=atan(r.x,r.z);\n  c+=vec3(1.,.97,.93)*4.*smoothstep(.2,.0,abs(a+.9))*smoothstep(-.3,.3,r.y)*smoothstep(1.,.3,r.y);\n  c+=uA*4.5*smoothstep(.3,.0,abs(a-2.2))*smoothstep(-.8,.2,r.y);\n  c+=vec3(.55,.7,1.)*1.4*smoothstep(.9,1.,r.y);\n  c+=vec3(.9,.95,1.)*1.1*smoothstep(.12,.0,abs(r.y-.1))*smoothstep(.7,.0,abs(a-.3));\n  c+=uA*.35*smoothstep(.1,-.9,r.y);\n  return c;\n}\nvec3 camPos(){return vec3(0,.08,3.5);}\nvec3 camTarget(){return vec3(0,0,0);}\nfloat camFov(){return 2.0;}\nvec3 bg(vec3 rd,vec2 uv){\n  vec2 d=(uv-vec2(.25,-.35))*vec2(.55,1.1);\n  float g=exp(-dot(d,d)*2.2);\n  vec3 c=vec3(.012,.013,.018)+uA*g*.14;\n  c+=uA*.04*smoothstep(.02,.0,abs(uv.y+.72))*smoothstep(1.8,.0,abs(uv.x));\n  return c;\n}\nvec3 shade(vec3 p,vec3 n,vec3 rd,float m,float t){\n  vec3 q=Q(p);vec3 s=q;s.xy=rot(TA())*s.xy;\n  vec3 L1=normalize(vec3(-.7,.7,.75)),L2=normalize(vec3(.9,.2,-.2));\n  vec3 alb=vec3(.04);float metal=0.,f0=.04,rough=.5;\n  if(m<1.5){\n    float r=length(s.xy);\n    alb=vec3(.032,.032,.036)*(.7+.6*noise(vec3(s.xy*60.,s.z*60.)));\n    float tr=smoothstep(.9,.96,r);alb*=1.+.6*tr*smoothstep(.0,.2,dot(n,normalize(vec3(s.xy,0.))));\n    f0=.03;\n  }else if(m<2.5){alb=vec3(.58,.6,.65);metal=1.;f0=.7;\n    float sd=noise(vec3(s.xy*70.,s.z*5.));n=normalize(n+(sd-.5)*.05);\n  }else if(m<3.5){alb=vec3(.05,.05,.055);metal=.6;}\n  else if(m<4.5){alb=vec3(.4,.4,.42);metal=1.;f0=.5;\n    float rr=length(s.xy);n=normalize(n+.04*vec3(sin(rr*260.),0,0)*0.);}\n  else if(m<5.5){alb=uA*.95+.05;metal=0.;f0=.12;}\n  else{alb=uA;metal=.4;f0=.2;}\n  vec3 r=reflect(rd,n);float ao=calcAO(p,n);\n  float sh1=sshadow(p+n*.02,L1,8.);\n  float d1=max(dot(n,L1),0.)*sh1,d2=max(dot(n,L2),0.);\n  vec3 diff=alb*(vec3(1.,.95,.9)*d1*1.5+uA*d2*1.8+vec3(.05,.055,.07)*(.6+.4*n.y))*ao;\n  vec3 h=normalize(L1-rd);float sp=pow(max(dot(n,h),0.),metal>.5?140.:40.)*(metal>.5?2.2:.3)*sh1;\n  float F=fres(n,rd,f0);\n  vec3 refl=env(r)*(metal>.5?mix(vec3(1.),alb,.6):vec3(1.));\n  vec3 col=mix(diff,refl*(.4+.6*ao),metal>.5?.88:F*(m<1.5?.5:1.1))+sp*vec3(1.,.95,.9);\n  col+=uA*pow(1.-max(dot(n,-rd),0.),4.)*.25*ao*(m<1.5?.5:1.);\n  if(m>5.5)col+=uA*.5;\n  return col;\n}\n"};</script>
+<script>
+(function(){
+'use strict';
+function pad(n){return String(n).padStart(2,'0')}
+function hsh(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return Math.abs(h)}
+var root=document.documentElement;
+/* ---------- 3D wheel + season ---------- */
+var SUM=[1,.48,.1],WIN=[.25,.72,1];
+var wheel=null;
+(function(){var c=document.getElementById('glWheel');if(c)wheel=GL.scene(c,SH.wheel,{still:1.6,a:SUM.slice()})})();
+function season(w,quiet){
+ root.dataset.season=w?'winter':'summer';
+ $('#sSum').classList.toggle('on',!w);$('#sWin').classList.toggle('on',w);
+ $('#sSum').setAttribute('aria-pressed',!w);$('#sWin').setAttribute('aria-pressed',!!w);
+ $('#subSeason').textContent=w?'Переобуем на зиму за 30 минут':'Переобуем на лето за 30 минут';
+ if(wheel)wheel.set('a',(w?WIN:SUM).slice());
+ store.set('ps_season',w?'w':'s');
+ if(!quiet)toast(w?'Зимний режим':'Летний режим');
+}
+$('#sSum').addEventListener('click',function(){season(false)});
+$('#sWin').addEventListener('click',function(){season(true)});
+season(store.get('ps_season','s')==='w',true);
+
+/* ---------- services ---------- */
+var IC={
+ swap:'<svg class="ico" viewBox="0 0 32 32"><circle cx="16" cy="19" r="8"/><circle cx="16" cy="19" r="2.5"/><path d="M5 12a12 12 0 0 1 22 0M27 12l-1-5M27 12l-5 1"/></svg>',
+ bal:'<svg class="ico" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="3"/><path d="M16 4v9M16 19v9M4 16h9M19 16h9"/></svg>',
+ punc:'<svg class="ico" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M11 11l10 10M21 11 11 21"/></svg>',
+ straight:'<svg class="ico" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 7v5M16 20v5M7 16h5M20 16h5"/><path d="M22 3l-5 5 4 1"/></svg>',
+ store:'<svg class="ico" viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="20" rx="2"/><path d="M4 14h24M12 7v7M20 7v7"/><circle cx="16" cy="21" r="3"/></svg>',
+ wash:'<svg class="ico" viewBox="0 0 32 32"><path d="M16 4c6 7 9 11 9 16a9 9 0 0 1-18 0c0-5 3-9 9-16z"/><path d="M11 21a5 5 0 0 0 5 5"/></svg>'
+};
+var SVC=[
+ {k:'swap',n:'Сезонная замена',d:'Снимем, переобуем, отбалансируем и поставим на место. Четыре колеса за полчаса.',p:'от 1 800 ₽',t:'30 мин',on:['swap','mount','bal']},
+ {k:'bal',n:'Балансировка',d:'Грузики ложатся с точностью до грамма. Руль не бьёт, подвеска не страдает.',p:'от 160 ₽',t:'4 мин / колесо',on:['bal']},
+ {k:'punc',n:'Ремонт проколов',d:'Жгут или заплата изнутри, выбираем по месту прокола. Проверяем герметичность.',p:'от 350 ₽',t:'15 мин',on:['punc']},
+ {k:'straight',n:'Правка дисков',d:'Холодная правка литых и штампованных дисков. Убираем биение и вмятины.',p:'от 1 200 ₽',t:'40 мин',on:['straight']},
+ {k:'store',n:'Хранение шин',d:'Сухой тёплый склад, каждый комплект в чехле с биркой. Сезон одним платежом.',p:'от 3 200 ₽',t:'сезон',on:['store']},
+ {k:'wash',n:'Мойка колёс',d:'Снимаем грязь, битум и тормозную пыль. Колёса едут в гараж чистыми.',p:'от 100 ₽',t:'3 мин / колесо',on:['wash']}
+];
+$('#cards').innerHTML=SVC.map(function(s,i){return '<article class="sc" data-r style="--d:'+(i%3*.08)+'s"><span class="num-s">0'+(i+1)+'</span>'+IC[s.k]+'<h3>'+s.n+'</h3><p>'+s.d+'</p><div class="ft"><span class="price">'+s.p+'</span><button type="button" class="lnk" data-svc="'+i+'">В расчёт <span class="arrow">→</span></button></div><small style="color:var(--dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase">'+s.t+'</small></article>'}).join('');
+
+/* ---------- live posts ---------- */
+var CARS=['Седан','Кроссовер','Хэтчбек','Универсал','Внедорожник','Минивэн'],JOBS=['сезонная замена','балансировка','ремонт прокола','замена четырёх колёс'];
+var B=[0,1,2,3].map(function(i){return {i:i+1,busy:i!==2,car:CARS[i],job:JOBS[i],total:20+i*4,left:6+i*5,wait:0}});
+function bays(){
+ var free=0;
+ $('#bays').innerHTML=B.map(function(b){if(!b.busy)free++;var p=b.busy?Math.round((1-b.left/b.total)*100):0;
+  return '<div class="bay '+(b.busy?'busy':'free')+'"><span class="n">0'+b.i+'</span><h4>Пост '+b.i+'</h4><div class="bar"><i style="width:'+p+'%"></i></div><div class="st"><b>'+(b.busy?b.car:'Свободен')+'</b><span>'+(b.busy?b.job+', ещё '+b.left+' мин':'можно заезжать')+'</span></div></div>'}).join('');
+ $('#freeBays').textContent=free;
+}
+setInterval(function(){B.forEach(function(b){
+ if(b.busy){b.left--;if(b.left<=0){b.busy=false;b.wait=2+Math.floor(Math.random()*4)}}
+ else{b.wait--;if(b.wait<=0){b.busy=true;b.car=CARS[Math.floor(Math.random()*CARS.length)];b.job=JOBS[Math.floor(Math.random()*JOBS.length)];b.total=b.left=18+Math.floor(Math.random()*18)}}});bays()},1500);
+bays();
+
+/* ---------- calculator ---------- */
+var C={r:16,type:'sedan',n:4,lp:false,svc:{swap:1,mount:1,bal:1}};
+var TYPES={sedan:['Седан',1],cross:['Кроссовер',1.1],suv:['Внедорожник',1.25],van:['Микроавтобус',1.35]};
+var SV=[
+ {k:'swap',n:'Снятие и установка колёс',d:'с протяжкой динамометрическим ключом',p:80,t:3,per:1},
+ {k:'mount',n:'Монтаж и демонтаж шины',d:'новый вентиль и пропитка борта',p:200,t:6,per:1,lp:1},
+ {k:'bal',n:'Балансировка',d:'с учётом зазора на диске',p:160,t:4,per:1,lp:1},
+ {k:'punc',n:'Ремонт прокола',d:'жгут или заплата, за каждое колесо',p:350,t:15,per:1,flat:1},
+ {k:'straight',n:'Правка диска',d:'холодная правка, за диск',p:1200,t:30,per:1,flat:1},
+ {k:'wash',n:'Мойка колёс',d:'с чернением шин',p:100,t:3,per:1,flat:1},
+ {k:'store',n:'Хранение шин на сезон',d:'комплект до четырёх колёс',p:3200,t:5,per:0}
+];
+function rf(r){return 1+(r-13)*.1}
+function cost(s){
+ var f=rf(C.r)*TYPES[C.type][1]*(C.lp&&s.lp?1.25:1),n=C.n;
+ if(s.flat)return s.p*n*(s.k==='straight'?rf(C.r):1);
+ if(!s.per)return s.p*Math.ceil(n/4)*rf(C.r);
+ return Math.round(s.p*f/10)*10*n;
+}
+var RES={total:0,mins:0,r:16,n:4,sel:[]};
+var shown=0;
+function digits(v){
+ var from=shown,t0=performance.now();shown=v;
+ (function f(t){var k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);$('#digits').textContent=v?rub(from+(v-from)*e):'—';if(k<1)requestAnimationFrame(f)})(t0);
+}
+function calc(){
+ var R=[];for(var r=13;r<=22;r++)R.push(r);
+ $('#cR').innerHTML=R.map(function(r){return '<button type="button" class="chip'+(C.r===r?' on':'')+'" data-r="'+r+'">R'+r+'</button>'}).join('');
+ $('#rLab').textContent='R'+C.r;
+ $('#cT').innerHTML=Object.keys(TYPES).map(function(k){return '<button type="button" class="chip'+(C.type===k?' on':'')+'" data-ty="'+k+'">'+TYPES[k][0]+'</button>'}).join('');
+ $('#cS').innerHTML=SV.map(function(s){
+  var one=s.per&&!s.flat?cost(s)/C.n:cost(s);
+  return '<label class="ck"><input type="checkbox" data-k="'+s.k+'"'+(C.svc[s.k]?' checked':'')+'><span class="bx">✓</span><span class="tx">'+s.n+'<small>'+s.d+'</small></span><span class="p">'+rub(one)+(s.per&&!s.flat?' / кол.':'')+'</span></label>'}).join('');
+ $('#wn').textContent=C.n;$('#lp').classList.toggle('on',C.lp);$('#lp').setAttribute('aria-checked',!!C.lp);
+ var sel=SV.filter(function(s){return C.svc[s.k]}),total=0,mins=0;
+ $('#lines').innerHTML=sel.length?sel.map(function(s){var c=cost(s);total+=c;mins+=s.per?s.t*C.n:s.t;return '<div><span>'+s.n+'</span><span>'+rub(c)+'</span></div>'}).join(''):'<div><span>Выберите хотя бы одну работу</span><span></span></div>';
+ var par=Math.max(1,Math.ceil(mins/2));
+ $('#eta').textContent=sel.length?'около '+(Math.ceil(par/5)*5)+' мин':'—';
+ digits(total);
+ RES={total:total,mins:par,r:C.r,n:C.n,sel:sel.map(function(s){return s.n})};
+ sumBook();
+}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-r],[data-ty],[data-svc],#wm,#wp,#lp,#toBook');if(!t)return;
+ if(t.hasAttribute('data-r')&&t.closest('#cR')){C.r=+t.getAttribute('data-r');calc()}
+ else if(t.hasAttribute('data-ty')){C.type=t.getAttribute('data-ty');calc()}
+ else if(t.hasAttribute('data-svc')){var s=SVC[+t.getAttribute('data-svc')];C.svc={};s.on.forEach(function(k){C.svc[k]=1});calc();toast('Работы добавлены в расчёт: '+s.n);document.getElementById('calc').scrollIntoView({behavior:'smooth'})}
+ else if(t.id==='wm'){C.n=Math.max(1,C.n-1);calc()}
+ else if(t.id==='wp'){C.n=Math.min(5,C.n+1);calc()}
+ else if(t.id==='lp'){C.lp=!C.lp;calc()}
+ else if(t.id==='toBook'){toast('Набор работ перенесён в запись')}
+});
+document.addEventListener('change',function(e){var i=e.target.closest('#cS input');if(i){if(i.checked)C.svc[i.getAttribute('data-k')]=1;else delete C.svc[i.getAttribute('data-k')];calc()}});
+
+/* ---------- tire size decoder ---------- */
+var LI={70:335,75:387,80:450,82:475,84:500,85:515,86:530,87:545,88:560,89:580,90:600,91:615,92:630,93:650,94:670,95:690,96:710,97:730,98:750,99:775,100:800,101:825,102:850,103:875,104:900,105:925,106:950,107:975,108:1000,109:1030,110:1060,111:1090,112:1120,113:1150,114:1180,115:1215,116:1250};
+var SI={L:120,M:130,N:140,P:150,Q:160,R:170,S:180,T:190,U:200,H:210,V:240,W:270,Y:300};
+var PRE=['205/55 R16 91V','225/45 R17 94W','195/65 R15 91H','265/60 R18 110T'];
+$('#pre').innerHTML=PRE.map(function(p){return '<button type="button" class="chip" data-pre="'+p+'">'+p+'</button>'}).join('');
+function decode(){
+ var v=$('#sz').value.toUpperCase().replace(/Х/g,'X').replace(/Р/g,'R');
+ var m=v.match(/(\d{3})\s*\/\s*(\d{2})\s*(?:Z?R|-)\s*(\d{2})(?:\s*(\d{2,3})\s*([A-Z]))?/);
+ if(!m){$('#dl').innerHTML='<div class="bad">Не получилось разобрать. Формат: 205/55 R16 91V</div>';return}
+ var w=+m[1],p=+m[2],d=+m[3],li=m[4]?+m[4]:null,si=m[5]||null,h=w*p/100,full=d*25.4+2*h;
+ var rows=[
+  ['Ширина',w+' мм','ширина протектора, мм',Math.min(100,(w-155)/(335-155)*100)],
+  ['Профиль',p+'% = '+h.toFixed(1)+' мм','высота боковины от ширины',Math.min(100,p/80*100)],
+  ['Посадка','R'+d+' ('+(d*25.4).toFixed(0)+' мм)','диаметр диска в дюймах',Math.min(100,(d-12)/(22-12)*100)],
+  ['Диаметр',(full/10).toFixed(1)+' см','длина окружности '+(full*Math.PI/1000).toFixed(2)+' м',Math.min(100,(full-500)/(900-500)*100)]
+ ];
+ if(li)rows.push(['Нагрузка',LI[li]?li+': до '+LI[li]+' кг':'индекс '+li,LI[li]?'на все четыре колеса: '+LI[li]*4+' кг':'',LI[li]?Math.min(100,LI[li]/1250*100):0]);
+ if(si)rows.push(['Скорость',SI[si]?si+': до '+SI[si]+' км/ч':'индекс '+si,'',SI[si]?SI[si]/300*100:0]);
+ $('#dl').innerHTML=rows.map(function(r){return '<div class="r"><span class="k">'+r[0]+'</span><span class="v"><b>'+r[1]+'</b>'+(r[2]?'<small>'+r[2]+'</small>':'')+'</span><div class="m"><i style="width:'+Math.max(4,r[3])+'%"></i></div></div>'}).join('');
+}
+$('#sz').addEventListener('input',decode);
+document.addEventListener('click',function(e){var t=e.target.closest('[data-pre]');if(t){$('#sz').value=t.getAttribute('data-pre');decode()}});
+
+/* ---------- temperature ---------- */
+function therm(){
+ var t=+$('#trg').value;
+ $('#tval').textContent=(t>0?'+':t<0?'−':'')+Math.abs(t)+'°';
+ $('#mk').style.left=((t+25)/50*100)+'%';
+ var h,p,c,sw=null;
+ if(t<=-10){h='Зимняя шипованная';p='Сильный мороз и накатанный снег. Шипы держат лёд, липучка работает хуже. Если ездите по расчищенному городу, хватит и липучки.';c='#4a8bff';sw=true}
+ else if(t<=3){h='Зимняя резина';p='Летняя резина дубеет уже около +7°, на льду и мокром снегу тормозной путь растёт в разы. Пора переобуваться на зимнюю.';c='#6fd0ff';sw=true}
+ else if(t<=9){h='Межсезонье';p='Если устойчиво держится выше +7° пять дней подряд, ставьте летнюю. Если по ночам заморозки, подождите неделю.';c='#9be66a'}
+ else{h='Летняя резина';p='Короткий тормозной путь и тихий ход. Зимняя резина летом мягкая, быстро стирается и хуже держит дорогу.';c='#ffa54a';sw=false}
+ var v=$('#verdict');v.style.setProperty('--vc',c);
+ v.innerHTML='<h3>'+h+'</h3><p>'+p+'</p>'+(sw===null?'':'<button type="button" class="btn line sm" data-sw="'+(sw?1:0)+'">Включить '+(sw?'зимний':'летний')+' режим сайта</button>');
+}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-sw]');if(t){season(t.getAttribute('data-sw')==='1')}});
+$('#trg').addEventListener('input',therm);
+
+/* ---------- booking ---------- */
+var days=[];for(var i=0;i<14;i++){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);days.push(d)}
+var BK={d:0,t:null};
+function dk(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function taken(t){var k=dk(days[BK.d])+' '+t;var mine=store.get('ps_book',[]).filter(function(b){return b.k===k}).length;return mine+hsh(k)%5>=4}
+function fmtD(d){return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}
+function book(){
+ $('#bD').innerHTML=days.map(function(d,i){return '<button type="button" class="chip day'+(BK.d===i?' on':'')+'" data-bd="'+i+'"><small>'+(i===0?'сегодня':d.toLocaleDateString('ru-RU',{weekday:'short'}))+'</small><b>'+d.getDate()+'</b></button>'}).join('');
+ var now=new Date(),out=[];
+ for(var m=8*60;m<=21*60+30;m+=30){var t=pad(Math.floor(m/60))+':'+pad(m%60);var past=BK.d===0&&m<=now.getHours()*60+now.getMinutes()+15;out.push([t,past||taken(t)])}
+ if(BK.t&&out.some(function(o){return o[0]===BK.t&&o[1]}))BK.t=null;
+ $('#bT').innerHTML=out.map(function(o){return '<button type="button" class="chip'+(BK.t===o[0]?' on':'')+'" data-bt="'+o[0]+'"'+(o[1]?' disabled':'')+'>'+o[0]+'</button>'}).join('');
+ sumBook();
+}
+function sumBook(){
+ var c=RES;function r(a,b){return '<div class="sum-row"><span>'+a+'</span><span>'+b+'</span></div>'}
+ $('#sumR').innerHTML=r('Дата',fmtD(days[BK.d]))+r('Время',BK.t||'не выбрано')+r('Колёса','R'+c.r+', '+c.n+' шт.')+r('Работы',c.sel.length?c.sel.length+' поз.':'не выбраны')+r('Длительность',c.mins?'около '+(Math.ceil(c.mins/5)*5)+' мин':'—')+r('Стоимость',c.total?rub(c.total):'—');
+}
+function mine(){
+ var L=store.get('ps_book',[]);
+ $('#mine').innerHTML=L.length?'<li><b style="color:var(--fg)">Мои записи</b></li>'+L.map(function(b,i){return '<li><span>'+b.no+' · '+b.when+'</span><button type="button" data-cancel="'+i+'">отменить</button></li>'}).join(''):'';
+}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-bd],[data-bt],[data-cancel]');if(!t)return;
+ if(t.hasAttribute('data-bd')){BK.d=+t.getAttribute('data-bd');BK.t=null;book()}
+ else if(t.hasAttribute('data-bt')){BK.t=t.getAttribute('data-bt');book()}
+ else{var L=store.get('ps_book',[]);L.splice(+t.getAttribute('data-cancel'),1);store.set('ps_book',L);mine();book();toast('Запись отменена')}
+});
+maskPhone($('#bP'));
+$('#bf').addEventListener('submit',function(e){
+ e.preventDefault();var ok=true;
+ $('#eN').textContent=$('#bN').value.trim().length<2?(ok=false,'Введите имя'):'';
+ $('#eP').textContent=$('#bP').value.replace(/\D/g,'').length<11?(ok=false,'Введите телефон полностью'):'';
+ $('#eT').textContent=!BK.t?(ok=false,'Выберите время визита'):'';
+ if(!ok)return;
+ var c=RES,no='A-'+(10+Math.floor(Math.random()*89)),bay=1+hsh(no)%4,d=days[BK.d];
+ var rec={no:no,k:dk(d)+' '+BK.t,when:d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})+', '+BK.t};
+ var L=store.get('ps_book',[]);L.push(rec);store.set('ps_book',L);
+ $('#tkN').textContent=no;$('#tkP').textContent='ПОСТ '+bay;
+ $('#tkL').innerHTML=[['Клиент',$('#bN').value.trim()],['Авто',(($('#bC').value.trim()||'—')+' '+$('#bG').value.trim().toUpperCase()).trim()],['Когда',rec.when],['Колёса','R'+c.r+', '+c.n+' шт.'],['Стоимость',c.total?rub(c.total):'по факту']].map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('');
+ var h=hsh(no),bars='';for(var i=0;i<40;i++){h=Math.imul(h^i,2654435761)>>>0;bars+='<i style="flex:'+(1+h%4)+';background:'+(i%2?'#0a0b0d':'transparent')+'"></i>'}
+ $('#tkB').innerHTML=bars;
+ openModal('ticket');BK.t=null;book();mine();
+});
+
+/* ---------- hours ---------- */
+function hours(){
+ var DN=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],now=new Date(),d=now.getDay();
+ $('#hours').innerHTML=[1,2,3,4,5,6,0].map(function(k){return '<tr class="'+(k===d?'today':'')+'"><td>'+DN[k]+'</td><td>8:00 — 22:00</td></tr>'}).join('');
+ var hh=now.getHours()+now.getMinutes()/60,open=hh>=8&&hh<22;
+ ['dot','dot2'].forEach(function(i){$('#'+i).classList.toggle('off',!open)});
+ $('#stNow').textContent=open?'Открыто до 22:00':'Откроемся в 8:00';
+ $('#stTxt').textContent=open?'Сейчас открыто, до 22:00':'Сейчас закрыто, откроемся в 8:00';
+}
+hours();setInterval(hours,60000);
+calc();decode();therm();book();mine();Reveal.scan();
+})();
+
+</script>
+
+<style>
+.uc-consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0 6px;font-size:.82rem;line-height:1.45;color:inherit;opacity:.92;cursor:pointer;text-align:left}
+.uc-consent input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:#d91f26}
+.uc-consent a{color:inherit;text-decoration:underline}
+.uc-err{min-height:1.1em;font-size:.8rem;color:#ff6b6b;margin-bottom:6px}
+</style>
+<script>
+(function(){
+var MSG='Отметьте согласие, чтобы продолжить';
+[].forEach.call(document.querySelectorAll('form'),function(f){
+  if(f.querySelector('#k'))return;
+  var btn=f.querySelector('button[type=submit]'); if(!btn)return;
+  var l=document.createElement('label'); l.className='uc-consent';
+  l.innerHTML='<input type="checkbox" class="uc-cb"><span>Я согласен с <a href="https://telegra.ph/Politika-konfidencialnosti-12-07-89" target="_blank" rel="noopener">Политикой конфиденциальности</a> и <a href="https://telegra.ph/Polzovatelskoe-soglashenie-12-07-64" target="_blank" rel="noopener">Пользовательским соглашением</a></span>';
+  var e=document.createElement('div'); e.className='uc-err'; e.setAttribute('role','alert');
+  btn.parentNode.insertBefore(l,btn); btn.parentNode.insertBefore(e,btn);
+});
+function block(f,ev){ var cb=f&&f.querySelector&&f.querySelector('.uc-cb'); if(cb&&!cb.checked){ ev.preventDefault(); ev.stopImmediatePropagation(); var m=f.querySelector('.uc-err'); if(m)m.textContent=MSG; try{cb.focus({preventScroll:true})}catch(x){} return true; } return false; }
+document.addEventListener('submit',function(ev){ block(ev.target,ev); },true);
+document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('#sumBtn'); if(b)block(b.closest('body').querySelector('form'),ev); },true);
+document.addEventListener('change',function(ev){ if(ev.target.classList&&ev.target.classList.contains('uc-cb')){ var m=ev.target.closest('form').querySelector('.uc-err'); if(m)m.textContent=''; } });
+})();
+</script>
+</body></html>
